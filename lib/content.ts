@@ -245,7 +245,7 @@ export const RESULTS = {
       field: t("حوامل مصاحف وهدايا إسلامية", "Quran stands and Islamic gifts"),
       headline: { value: "7.2M", label: t("جنيه مبيعات على متجرين", "EGP in sales across two stores") },
       story: t(
-        "ماسك CRO للمتجر وإعلانات Meta. 4 حملات صرفت 225 ألف جنيه وجابت 2.32 مليون في حوالي شهرين.",
+        "ماسك CRO للمتجر وإعلانات Meta. أربع حملات صرفت 225 ألف جنيه وجابت 2.32 مليون في حوالي شهرين.",
         "I handle CRO for the store and the Meta Ads. Four campaigns spent EGP 225K and brought in 2.32M in about two months.",
       ),
       metrics: [
