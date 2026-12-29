@@ -8,11 +8,17 @@ import Mark from "./Mark";
 
 export default function Header({ lang }: { lang: Lang }) {
   const [scrolled, setScrolled] = useState(0);
+  const [down, setDown] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     // 0 = top, 1 = header needs a background, 2 = past the hero, 3 = contact section on screen
+    let last = window.scrollY;
     const onScroll = () => {
+      if (Math.abs(window.scrollY - last) > 8) {
+        setDown(window.scrollY > last);
+        last = window.scrollY;
+      }
       const contact = document.getElementById("contact");
       const atContact = contact ? contact.getBoundingClientRect().top < window.innerHeight * 0.8 : false;
       setScrolled(atContact ? 3 : window.scrollY > window.innerHeight ? 2 : window.scrollY > 20 ? 1 : 0);
@@ -52,7 +58,7 @@ export default function Header({ lang }: { lang: Lang }) {
         </div>
       </header>
       <a
-        className={`float ${scrolled === 2 ? "is-on" : ""}`}
+        className={`float ${scrolled === 2 ? "is-on" : ""} ${down ? "is-reading" : ""}`}
         href={wa(UI.waDefault[lang])}
         target="_blank"
         rel="noopener noreferrer"

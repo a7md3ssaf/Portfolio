@@ -11,7 +11,7 @@ export default function Steps({ lang }: { lang: Lang }) {
         <div
           key={i}
           className={`step ${open === i ? "is-open" : ""}`}
-          onPointerEnter={(e) => e.pointerType === "mouse" && window.innerWidth >= 900 && setOpen(i)}
+          onPointerEnter={(e) => e.pointerType === "mouse" && window.innerWidth >= 1200 && setOpen(i)}
         >
           <button className="step-btn" aria-expanded={open === i} aria-controls={`step-${i}`} onClick={() => setOpen(i)}>
             <span className="step-num">{i + 1}</span>

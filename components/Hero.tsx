@@ -5,11 +5,11 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { HERO, wa, type Lang } from "@/lib/content";
 
-const CURSORS = [
-  { label: "Meta Ads", color: "var(--sky)", x: 13, y: 27, pull: 46, extra: false },
-  { label: "Shopify", color: "var(--green)", x: 79, y: 22, pull: -60, extra: false },
+const CURSORS: { label: string; art?: string; color?: string; x: number; y: number; pull: number; extra: boolean }[] = [
+  { label: "Meta", art: "meta", x: 11, y: 22, pull: 46, extra: false },
+  { label: "Shopify", art: "shopify", x: 78, y: 17, pull: -60, extra: false },
   { label: "CRO", color: "var(--coral)", x: 66, y: 50, pull: 34, extra: true },
-  { label: "WhatsApp", color: "var(--amber)", x: 27, y: 53, pull: -38, extra: true },
+  { label: "WhatsApp", art: "whatsapp", x: 24, y: 48, pull: -38, extra: true },
   { label: "Creative", color: "#fff", x: 89, y: 46, pull: 54, extra: true },
 ];
 
@@ -17,14 +17,15 @@ function Cursor({ c, i, px, py, still }: { c: (typeof CURSORS)[number]; i: numbe
   const x = useTransform(px, (v) => v * c.pull);
   const y = useTransform(py, (v) => v * c.pull);
   return (
-    <motion.div className={`cursor ${c.extra ? "is-extra" : ""}`} style={{ left: `min(${c.x}%, 100% - 120px)`, top: `${c.y}%`, x, y }} aria-hidden="true">
+    <motion.div className={`cursor ${c.art ? "is-art" : ""} ${c.extra ? "is-extra" : ""}`} style={{ left: `min(${c.x}%, 100% - ${c.art ? 98 : 120}px)`, top: `${c.y}%`, x, y }} aria-hidden="true">
       <motion.div
         dir="ltr"
         animate={still ? undefined : { x: [0, 22, -10, 14, 0], y: [0, -16, 12, 22, 0] }}
         transition={{ duration: 9 + i * 1.7, repeat: Infinity, ease: "easeInOut" }}
       >
-        <svg viewBox="0 0 20 20"><path d="M2 2l6 16 2.6-6.6L17 9z" fill={c.color} /></svg>
-        <b style={{ background: c.color }}>{c.label}</b>
+        {c.art
+          ? <Image src={`/art/${c.art}-still.webp`} alt="" width={260} height={260} unoptimized />
+          : <><svg viewBox="0 0 20 20"><path d="M2 2l6 16 2.6-6.6L17 9z" fill={c.color} /></svg><b style={{ background: c.color }}>{c.label}</b></>}
       </motion.div>
     </motion.div>
   );

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { PROFIT, type Lang } from "@/lib/content";
 import { profitPerOrder, type Order } from "@/lib/profit";
+import { Money } from "./Art";
 
 const RANGES: Record<keyof Order, [number, number, number]> = {
   price: [100, 5000, 50],
@@ -17,6 +18,8 @@ export default function Profit({ lang }: { lang: Lang }) {
   const r = profitPerOrder(o);
   const money = (n: number) => <><bdi dir="ltr">{Math.round(n).toLocaleString("en-US")}</bdi> {PROFIT.currency[lang]}</>;
   const scale = Math.max(r.collected, r.product, o.ship, o.ads, Math.abs(r.profit), 1);
+  // The better the margin, the more money in the air. At a loss it all falls.
+  const level = r.profit > 0 ? Math.min(1, r.profit / o.price / 0.2) : 0;
   const rows = [
     { label: PROFIT.collected[lang], v: r.collected },
     { label: PROFIT.fields.cost[lang], v: r.product },
@@ -25,6 +28,11 @@ export default function Profit({ lang }: { lang: Lang }) {
   ];
 
   return (
+    <>
+    <div className="section-head has-art">
+      <Money pile="head" level={level} />
+      <div><h2 className="h2">{PROFIT.title[lang]}</h2><p>{PROFIT.intro[lang]}</p></div>
+    </div>
     <div className="calc">
       <div>
         {(Object.keys(RANGES) as (keyof Order)[]).map((k) => (
@@ -44,6 +52,7 @@ export default function Profit({ lang }: { lang: Lang }) {
         ))}
       </div>
       <div className="calc-out">
+        <Money pile="card" level={level} />
         {rows.map((x) => (
           <div className="calc-row" key={x.label}>
             <span>{x.label}</span><span>{money(x.v)}</span>
@@ -61,5 +70,7 @@ export default function Profit({ lang }: { lang: Lang }) {
         </div>
       </div>
     </div>
+    <p className="mt-8 text-sm" style={{ color: "var(--ink-soft)", maxWidth: "70ch" }}>{PROFIT.note[lang]}</p>
+    </>
   );
 }

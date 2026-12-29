@@ -17,8 +17,8 @@ export const META = {
     "Ahmed Assaf | Meta Ads and Shopify stores",
   ),
   description: t(
-    "بدير إعلانات Meta وببرمج متاجر Shopify لبراندات في مصر. شوف نتائج تراث وعطور الإمارات وOutlet 90 بلقطات من مدير الإعلانات وShopify، وابعتلي لينك متجرك على واتساب.",
-    "I run Meta Ads and build Shopify stores for brands in Egypt. See results for Torath, Emirates Perfumes and Outlet 90 with Ads Manager and Shopify screenshots, then send me your store link.",
+    "ببدأ معاك من تسعير المنتج والعرض وزوايا البيع، وبعدها الكرييتف والمتجر وإعلانات Meta. أكتر من 70 مليون جنيه مبيعات لبراندات في مصر. شوف النتائج باللقطات.",
+    "I start with your pricing, offer and selling angles, then handle creative, the Shopify store and Meta Ads. Over EGP 70M in sales for brands in Egypt. See results with screenshots.",
   ),
 };
 
@@ -44,12 +44,12 @@ export const UI = {
 
 export const HERO = {
   title: t(
-    "بجيبلك العميل بالإعلان، وبجهّزلك المتجر اللي يشتري منه.",
-    "I bring you buyers through ads, and build the store they buy from.",
+    "ببني لبراندك ماكينة بيع، من زاوية المنتج لحد الأوردر المتأكد.",
+    "I build your brand's sales machine, from product angle to confirmed order.",
   ),
   typed: t(
-    "أنا أحمد عساف. بدير إعلانات Meta وببرمج متاجر Shopify، فبتابع الأوردر من أول ضغطة على الإعلان لحد ما يتأكد على واتساب.",
-    "I'm Ahmed Assaf. I run Meta Ads and code Shopify stores, so I follow each order from the ad click to the WhatsApp confirmation.",
+    "أنا أحمد عساف. ببدأ من منتجك: سعره، وعرضه، ومشكلة العميل اللي بيحلها. وبعدها الكرييتف والمتجر وإعلانات Meta، وبقيس كل ده بربحك.",
+    "I'm Ahmed Assaf. I start with your product: its price, its offer and the problem it solves. Then come creative, the store and Meta Ads, all measured by your profit.",
   ),
   typing: t("أحمد بيكتب", "Ahmed is typing"),
   primary: t("ابعتلي لينك متجرك", "Send me your store link"),
@@ -61,9 +61,9 @@ export const HERO = {
 };
 
 export const STATS = [
-  { value: 21, suffix: "M+", label: t("جنيه مبيعات لـ 4 متاجر اشتغلت عليها", "EGP in sales across 4 stores I worked on") },
+  { value: 70, suffix: "M+", label: t("جنيه مبيعات للبراندات اللي اشتغلت معاها", "EGP in sales for the brands I've worked with") },
   { value: 4125, suffix: "", label: t("عملية شراء ظاهرة في لقطات مدير الإعلانات هنا", "purchases visible in the Ads Manager screenshots here") },
-  { value: 10.28, suffix: "x", label: t("عائد إعلانات تراث على 225 ألف جنيه صرف", "return for Torath on EGP 225K ad spend") },
+  { value: 65, suffix: "x", label: t("أعلى عائد إعلانات وصلتله (ROAS)", "my highest return on ad spend (ROAS)") },
   { value: 15, suffix: "", label: t("براند بين إعلانات ومتاجر", "brands, across ads and stores") },
 ];
 
@@ -97,50 +97,115 @@ export const BRANDS_HEAD = {
 };
 
 export const WORK = {
-  title: t("هعمل إيه في متجرك، خطوة بخطوة", "What I do for your store, step by step"),
+  title: t("مش برفع حملات وخلاص. أنا معاك من المنتج نفسه.", "I don't just upload campaigns. I start with your product."),
   intro: t(
-    "الإعلان والمتجر عند شخص واحد، فمفيش حد هيقولك المشكلة عند التاني.",
-    "One person owns both the ads and the store, so nobody blames the other side.",
+    "إنت هتكمّل معايا لما تكسب، فربحك هو الرقم اللي بشتغل عليه. وده اللي بنعمله سوا، بالترتيب.",
+    "You'll keep working with me when you make money, so your profit is the number I work on. Here is what we do together, in order.",
   ),
   get: t("هتاخد", "You get"),
   steps: [
     {
-      name: t("أراجع", "Review"),
-      problem: t("بتصرف على الإعلانات ومش عارف المشكلة فين.", "You spend on ads and can't tell where the problem is."),
+      name: t("المنتج والعرض", "Product and offer"),
+      problem: t("منتجك كويس، بس السعر والعرض مش بيقنعوا.", "Your product is good, but the price and offer don't convince."),
       action: t(
-        "بفتح حساب الإعلانات والمتجر مع بعض، وبجرّب أشتري منك زي أي عميل: من الإعلان لصفحة المنتج للدفع.",
-        "I open the ad account and the store together, then go through a purchase like any customer: ad, product page, checkout.",
+        "بنحسب تكلفتك، ونحدد سعر يسيبلك ربح بعد الإعلان والشحن والمرتجع. وبعدها نبني العرض: باندل، هدية، أو «اشتري 2 وخد 1».",
+        "We work out your costs and set a price that leaves you a profit after ads, shipping and returns. Then we build the offer: a bundle, a gift, or buy two get one.",
       ),
-      get: t("قايمة بالمشاكل مرتبة حسب تأثيرها على البيع.", "A list of problems, ordered by how much they hurt sales."),
+      get: t("سعر وعروض محسوبة قبل ما تدفع جنيه في الإعلانات.", "Pricing and offers worked out before you spend on ads."),
     },
     {
-      name: t("أظبط المتجر", "Fix the store"),
+      name: t("العميل والزوايا", "Customer and angles"),
+      problem: t("إعلانك بيتكلم عن المنتج، مش عن مشكلة العميل.", "Your ads talk about the product, not the customer's problem."),
+      action: t(
+        "بنحدد مين بيشتري، وإيه اللي مضايقه، وإيه اللي بيخليه يتردد. كل مشكلة بتطلع منها زاوية، وكل زاوية بتطلع منها أفكار فيديوهات وصور.",
+        "We define who buys, what bothers them and what makes them hesitate. Each pain point becomes an angle, and each angle becomes video and image ideas.",
+      ),
+      get: t("زوايا بيع وأفكار كرييتف جاهزة للتصوير.", "Selling angles and creative ideas, ready to shoot."),
+    },
+    {
+      name: t("المتجر", "Store"),
       problem: t("الزيارات بتيجي، والأوردرات قليلة.", "Visits arrive, but few of them order."),
       action: t(
-        "بكتب كود الأجزاء الناقصة بنفسي: زرار شراء ثابت، منتجات بتتباع مع بعض، شريط شحن مجاني، وصفحة منتج أوضح.",
-        "I code what's missing myself: a sticky buy button, bundles, a free shipping bar and a clearer product page.",
+        "بجرّب أشتري منك زي أي عميل، وبكتب كود الأجزاء الناقصة بنفسي: زرار شراء ثابت، باندل، شريط شحن مجاني، وصفحة منتج بترد على تردد العميل.",
+        "I go through a purchase like any customer, then code what's missing myself: a sticky buy button, bundles, a free shipping bar and a product page that answers doubts.",
       ),
       get: t("متجر أسهل في الشراء على الموبايل.", "A store that is easier to buy from on a phone."),
     },
     {
-      name: t("أشغّل الإعلانات", "Launch the ads"),
-      problem: t("إعلان واحد شغال، ولما يقف كل حاجة تقف.", "One ad carries everything, and when it stops, sales stop."),
+      name: t("الإعلان والتكبير", "Ads and scaling"),
+      problem: t("إعلان واحد شايل البيع كله، ولما يقف كل حاجة تقف.", "One ad carries every sale, and when it stops, everything stops."),
       action: t(
-        "بختبر فيديوهات وصور وعروض مختلفة على Meta، وبحكم على كل إعلان بالعائد وتكلفة الأوردر.",
-        "I test different videos, images and offers on Meta, and judge each ad by its return and cost per order.",
+        "بختبر الزوايا والعروض على Meta، وبحكم على الإعلان بربحك مش بعدد الضغطات. الناجح بتزيد ميزانيته بالتدريج، والضعيف بيقف، والكرييتف الجديد بيجهز قبل ما القديم يضعف.",
+        "I test the angles and offers on Meta and judge each ad by your profit, not by clicks. Winners get more budget step by step, weak ads stop, and new creative is ready before the old one fades.",
       ),
-      get: t("حملات منظمة، وتعرف كل إعلان جاب إيه.", "Organised campaigns, and you know what each ad brought in."),
-    },
-    {
-      name: t("أكبّر الناجح", "Scale what works"),
-      problem: t("كل ما تزود الميزانية، تكلفة الأوردر تعلى.", "Every time you raise the budget, orders get more expensive."),
-      action: t(
-        "بزوّد الميزانية بالتدريج على الإعلان اللي أثبت نفسه، وبوقف الضعيف، وبجهّز إعلانات جديدة قبل ما القديم يضعف.",
-        "I raise budgets gradually on proven ads, stop weak ones, and prepare new creative before the old one fades.",
-      ),
-      get: t("ميزانية رايحة للإعلان اللي بيبيع.", "Budget that goes to the ads that sell."),
+      get: t("ميزانية رايحة للإعلان اللي بيبيع، وتعرف كل إعلان جاب إيه.", "Budget that goes to the ads that sell, and you know what each one brought in."),
     },
   ],
+};
+
+export const FUNNEL = {
+  title: t("الماكينة اللي بتحوّل إعلانك لفلوس", "The machine that turns your ads into money"),
+  intro: t(
+    "العميل مش بيشتري من أول نظرة. بمشّيه على فانل AIDA من 4 مراحل، وكل مرحلة ليها كرييتف ورسالة ورقم بتابعه. فلو البيع وقف، بنعرف وقف فين.",
+    "Customers rarely buy at first sight. I take them through a four-stage AIDA funnel, and each stage has its own creative, message and number to watch. If sales stop, we know where.",
+  ),
+  pick: t("شوف الفانل على منتج", "See the funnel on a product"),
+  example: t("مثال:", "Example:"),
+  watch: t("بتابع:", "I watch:"),
+  products: [
+    {
+      id: "perfume", label: t("عطر", "Perfume"),
+      lines: [
+        t("«عطرك بيختفي قبل ما توصل الشغل؟»", "“Does your perfume fade before you reach work?”"),
+        t("حد بيرش العطر الصبح، ونرجعله بالليل نسأل اللي حواليه.", "Someone sprays it in the morning, and we ask the people around them at night."),
+        t("اشتري 2 وخد 1، وجنبها تقييمات عملاء حقيقيين.", "Buy two get one, next to reviews from real customers."),
+        t("يختار الـ 3 عطور في خطوة، ويدفع عند الاستلام.", "They pick all three in one step and pay on delivery."),
+      ],
+    },
+    {
+      id: "bag", label: t("شنطة", "Bag"),
+      lines: [
+        t("«شنطتك شكلها قِدم بعد شهرين؟»", "“Does your bag look old after two months?”"),
+        t("لقطة قريبة للخياطة والسوستة، وكل اللي بيدخل جواها.", "A close shot of the stitching and zip, and everything that fits inside."),
+        t("شنطة ومحفظة سوا بسعر أوفر من شرا كل واحدة لوحدها.", "A bag and wallet together, for less than buying them apart."),
+        t("يختار اللون من الصورة، ويأكد أوردره على واتساب.", "They choose the colour from the photo and confirm on WhatsApp."),
+      ],
+    },
+    {
+      id: "gift", label: t("هدايا شركات", "Corporate gifts"),
+      lines: [
+        t("«محتار تهادي عملاءك بإيه السنة دي؟»", "“Not sure what to give your clients this year?”"),
+        t("العلبة من كل ناحية، والكارت مكتوب عليه اسم الشركة.", "The box from every side, with the company name on the card."),
+        t("سعر العلبة بيقل كل ما العدد يزيد.", "The price per box drops as the quantity goes up."),
+        t("يكتب العدد ومعاد التسليم، وعرض السعر يوصله على واتساب.", "They enter quantity and date, and get a quote on WhatsApp."),
+      ],
+    },
+  ],
+  stages: [
+    {
+      name: t("الانتباه", "Attention"),
+      body: t("أول 3 ثواني في الفيديو بتبدأ من مشكلة العميل، عشان يقف ويكمّل.", "The first three seconds open with the customer's problem, so they stop and keep watching."),
+      watch: t("كام واحد وقف يتفرج.", "how many people stop to watch."),
+    },
+    {
+      name: t("الاهتمام", "Interest"),
+      body: t("بنوريله إزاي منتجك بيحل المشكلة، بالتجربة مش بالكلام.", "We show how your product solves it, with a demonstration instead of claims."),
+      watch: t("كام واحد دخل المتجر، والزيارة بكام.", "how many reach the store, and the cost per visit."),
+    },
+    {
+      name: t("الرغبة", "Desire"),
+      body: t("عرض محسوب، وتقييمات حقيقية، ورد على كل سبب بيخليه يتردد.", "A worked-out offer, real reviews, and an answer to each reason they hesitate."),
+      watch: t("كام واحد ضاف للسلة.", "how many add to cart."),
+    },
+    {
+      name: t("الشراء", "Action"),
+      body: t("دفع سهل على الموبايل، وتأكيد على واتساب، ورسالة للي ساب السلة.", "An easy mobile checkout, WhatsApp confirmation, and a message to anyone who left their cart."),
+      watch: t("الأوردر كلّفك كام، وكسّبك كام.", "what the order cost you, and what it earned you."),
+    },
+  ],
+  ask: t("عايز تعرف البيع عندك بيقف فين؟", "Want to know where your sales stop?"),
+  cta: t("ابعتلي لينك متجرك", "Send me your store link"),
+  message: t("أهلًا أحمد، عايز أعرف الفانل عندي بيقف فين. ده لينك متجري: ", "Hi Ahmed, I'd like to know where my funnel stops. Here is my store link: "),
 };
 
 export type Chart =
@@ -167,8 +232,8 @@ const shopify = t("لوحة Shopify", "Shopify dashboard");
 export const RESULTS = {
   title: t("النتائج، ومعاها اللقطات", "The results, with the screenshots"),
   intro: t(
-    "اختار براند وشوف الأرقام. دوس على أي لقطة تكبّرها.",
-    "Pick a brand to see its numbers. Select any screenshot to enlarge it.",
+    "5 براندات من شغلي، ومعاهم لقطات من مدير الإعلانات وShopify. اختار براند، ودوس على أي لقطة تكبّرها.",
+    "Five brands from my work, with Ads Manager and Shopify screenshots. Pick a brand, and select any screenshot to enlarge it.",
   ),
   proof: t("اللقطات الأصلية", "Original screenshots"),
   open: t("كبّر لقطة", "Enlarge screenshot:"),
@@ -338,7 +403,7 @@ export const RESULTS = {
 
 export const STORES = {
   title: t("تطوير وتصميم متاجر", "Store design and development"),
-  intro: t("متاجر اشتغلت عليها. اختار متجر من الأسماء، أو اسحب الموبايلات.", "Stores I've worked on. Pick one by name, or drag the phones."),
+  intro: t("المتجر الحلو لسه لازم يبيع. عشان كده ببنيه حوالين رحلة العميل لحد الشراء. اختار متجر، أو اسحب الموبايلات.", "A good-looking store still has to sell, so I build it around the customer's path to buying. Pick a store, or drag the phones."),
   prev: t("المتجر السابق", "Previous store"),
   next: t("المتجر التالي", "Next store"),
   visit: t("زور المتجر", "Visit the store"),
@@ -394,8 +459,8 @@ export const STORES = {
 export const PROFIT = {
   title: t("الأوردر الواحد بيكسّبك كام؟", "How much does one order really earn you?"),
   intro: t(
-    "حرّك الأرقام على متجرك. هتعرف أقصى مبلغ تدفعه في الإعلان عشان تجيب أوردر من غير ما تخسر.",
-    "Set the sliders to match your store. You'll see the most you can pay in ads for one order without losing money.",
+    "دي أول حسبة بنعملها سوا قبل أي حملة. حرّك الأرقام على متجرك، وهتعرف أقصى مبلغ تدفعه في الإعلان عشان تجيب أوردر من غير ما تخسر.",
+    "This is the first thing we work out together, before any campaign. Set the sliders to match your store and see the most you can pay in ads for one order without losing money.",
   ),
   fields: {
     price: t("سعر البيع", "Selling price"),
@@ -559,15 +624,19 @@ export const CHAT = {
 };
 
 export const ABOUT = {
-  title: t("ميديا باير بيكتب كود", "A media buyer who writes code"),
+  title: t("شريك في البيع، مش حد بيرفع حملات", "A partner in your sales, not a campaign uploader"),
   body: [
     t(
-      "أغلب المتاجر معاها حد للإعلانات وحد للموقع. لما المبيعات تقل، كل واحد بيقول إن المشكلة عند التاني، وصاحب المتجر هو اللي بيدفع.",
-      "Most stores hire one person for ads and another for the site. When sales drop, each one points at the other, and the owner pays for it.",
+      "أي حد يقدر يفتح مدير الإعلانات ويرفع حملة. اللي بيفرق هو اللي قبلها: منتجك بيحل إيه، ولمين، وبكام، وبأنهي عرض.",
+      "Anyone can open Ads Manager and upload a campaign. What matters comes before it: what your product solves, for whom, at what price and with which offer.",
     ),
     t(
-      "أنا بشتغل على الاتنين. لو الإعلان بيجيب زيارات ومفيش بيع، بفتح صفحة المنتج وأعدّلها بنفسي بدل ما نستنى حد تاني.",
-      "I work on both. If an ad brings visits without sales, I open the product page and change it myself instead of waiting on someone else.",
+      "بشتغل معاك على كل ده، وبعده المتجر والإعلانات. ولو الإعلان بيجيب زيارات ومفيش بيع، بفتح صفحة المنتج وأعدّل الكود بنفسي بدل ما نستنى حد تاني.",
+      "I work on all of that with you, then on the store and the ads. If an ad brings visits without sales, I open the product page and change the code myself instead of waiting on someone else.",
+    ),
+    t(
+      "وعايزك تكسب عشان نكمّل. البراند اللي بيكبر بيفضل معايا، وده أحسن ليا وليك من شغل شهر واحد.",
+      "I want you to make money so we keep going. A brand that grows stays with me, and that's better for both of us than a one-month job.",
     ),
   ],
   tools: ["Meta Ads", "Shopify", "Liquid", "JavaScript", "WooCommerce", "EasyOrders", "WhatsApp Cloud API", "Cloudflare Workers"],
@@ -577,6 +646,7 @@ export const ABOUT = {
 export const FAQ = {
   title: t("أسئلة قبل ما نبدأ", "Before we start"),
   items: [
+    { q: t("إيه الفرق بينك وبين أي ميديا باير؟", "How are you different from any media buyer?"), a: t("بدخل قبل الحملة: التسعير، والعرض، والزوايا، ومشاكل العميل. وبعدها بنفّذ المتجر والإعلانات. فلو البيع وقف بدوّر على السبب في الرحلة كلها، مش في إعدادات الحملة بس.", "I come in before the campaign: pricing, offer, angles and customer pain points. Then I build the store and run the ads. If sales stop, I look for the cause across the whole journey, not only in the campaign settings.") },
     { q: t("ممكن تشتغل على الإعلانات بس، أو المتجر بس؟", "Can you do only the ads, or only the store?"), a: t("أيوه. اشتغلت مع براندات على الإعلانات بس، وبراندات على المتجر بس. لو المشكلة في الناحية التانية هقولك.", "Yes. Some brands hire me only for ads and others only for the store. If the problem is on the other side, I'll tell you.") },
     { q: t("محتاج مني إيه عشان تبدأ؟", "What do you need from me to start?"), a: t("لينك المتجر، وصلاحية على حساب الإعلانات، وتكلفة المنتج والشحن. من غير التكلفة مش هنعرف الإعلان كسبان ولا لأ.", "Your store link, access to the ad account, and your product and shipping costs. Without the costs we can't tell whether an ad is profitable.") },
     { q: t("متجري مش على Shopify، ينفع؟", "My store isn't on Shopify. Is that a problem?"), a: t("ينفع. شغلي الأساسي في الكود على Shopify، وبشغّل إعلانات لمتاجر على WooCommerce وEasyOrders كمان.", "No. Most of my code work is on Shopify, and I also run ads for stores on WooCommerce and EasyOrders.") },
@@ -589,6 +659,7 @@ export const CONTACT = {
   title: t("احكيلي عن متجرك", "Tell me about your store"),
   body: t("اختار اللي محتاجه، والرسالة هتتكتب لوحدها. إنت اللي بتبعتها من واتساب.", "Choose what you need and the message writes itself. You send it from WhatsApp."),
   needs: [
+    t("تسعير وعروض وزوايا للمنتج", "Pricing, offers and angles"),
     t("أوردرات أكتر من الإعلانات", "More orders from ads"),
     t("متجر Shopify جديد", "A new Shopify store"),
     t("تحسين متجري الحالي", "Improve my current store"),

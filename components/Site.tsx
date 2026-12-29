@@ -1,22 +1,25 @@
 import Image from "next/image";
 import { Plus } from "lucide-react";
 import {
-  ABOUT, BRANDS, BRANDS_HEAD, CONTACT, FAQ, PROFIT, RESULTS, SOCIALS, STATS, STORES, UI, WORK, type Lang,
+  ABOUT, BRANDS, BRANDS_HEAD, CONTACT, FAQ, FUNNEL, RESULTS, SOCIALS, STATS, STORES, UI, WORK, type Lang,
 } from "@/lib/content";
+import { Emblem } from "./Art";
 import AutoCommerce from "./AutoCommerce";
 import Contact from "./Contact";
 import Counter from "./Counter";
+import Funnel from "./Funnel";
 import Header from "./Header";
 import Hero from "./Hero";
 import Profit from "./Profit";
 import Results from "./Results";
 import Steps from "./Steps";
 import Stores from "./Stores";
+import Strip from "./Strip";
 
 /* light: pale copies of the dark logos, for the dark strip */
 function Logo({ brand, light }: { brand: (typeof BRANDS)[number]; light?: boolean }) {
   return brand.w
-    ? <Image className={`logo logo-${brand.id}`} src={`/logos/${light ? "light/" : ""}${brand.id}.png`} alt={brand.name} width={brand.w} height={brand.h} loading="eager" unoptimized />
+    ? <Image className={`logo logo-${brand.id}`} src={`/logos/${light ? "light/" : ""}${brand.id}.png`} alt={brand.name} width={brand.w} height={brand.h} loading="eager" draggable={false} unoptimized />
     : <span className="logo-text">{brand.name}</span>;
 }
 
@@ -28,15 +31,9 @@ export default function Site({ lang }: { lang: Lang }) {
       <main id="main">
         <Hero lang={lang} />
 
-        <div className="strip">
-          <div className="strip-track">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="strip-set" aria-hidden={copy === 1 || undefined}>
-                {BRANDS.map((b) => <Logo key={b.id} brand={b} light />)}
-              </div>
-            ))}
-          </div>
-        </div>
+        <Strip label={BRANDS_HEAD.title[lang]}>
+          {BRANDS.map((b) => <Logo key={b.id} brand={b} light />)}
+        </Strip>
 
         <div className="wrap stats">
           {STATS.map((s) => (
@@ -50,17 +47,27 @@ export default function Site({ lang }: { lang: Lang }) {
         <section id="work" className="wrap section" style={{ paddingTop: 48 }}>
           <div className="section-head"><h2 className="h2">{WORK.title[lang]}</h2><p>{WORK.intro[lang]}</p></div>
           <Steps lang={lang} />
+          <div className="section-head funnel-head"><h3 className="h2">{FUNNEL.title[lang]}</h3><p>{FUNNEL.intro[lang]}</p></div>
+          <Funnel lang={lang} />
         </section>
 
         <section id="results" className="light section">
           <div className="wrap">
-            <div className="section-head"><h2 className="h2">{RESULTS.title[lang]}</h2><p>{RESULTS.intro[lang]}</p></div>
+            <div className="section-head has-art">
+              <Emblem id="meta" />
+              <div><h2 className="h2">{RESULTS.title[lang]}</h2><p>{RESULTS.intro[lang]}</p></div>
+            </div>
             <Results lang={lang} />
           </div>
         </section>
 
         <section id="stores" className="section stores-section">
-          <div className="wrap section-head"><h2 className="h2">{STORES.title[lang]}</h2><p>{STORES.intro[lang]}</p></div>
+          <div className="wrap">
+            <div className="section-head has-art">
+              <Emblem id="shopify" />
+              <div><h2 className="h2">{STORES.title[lang]}</h2><p>{STORES.intro[lang]}</p></div>
+            </div>
+          </div>
           <Stores lang={lang} />
         </section>
 
@@ -81,11 +88,7 @@ export default function Site({ lang }: { lang: Lang }) {
         <AutoCommerce lang={lang} />
 
         <section id="profit" className="light section">
-          <div className="wrap">
-            <div className="section-head"><h2 className="h2">{PROFIT.title[lang]}</h2><p>{PROFIT.intro[lang]}</p></div>
-            <Profit lang={lang} />
-            <p className="mt-8 text-sm" style={{ color: "var(--ink-soft)", maxWidth: "70ch" }}>{PROFIT.note[lang]}</p>
-          </div>
+          <div className="wrap"><Profit lang={lang} /></div>
         </section>
 
         <section id="about" className="light" style={{ paddingTop: "clamp(64px, 9vw, 120px)" }}>

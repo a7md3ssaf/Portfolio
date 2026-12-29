@@ -14,7 +14,7 @@ export function pageMetadata(lang: Lang): Metadata {
   const url = lang === "ar" ? "/" : "/en";
   const title = META.title[lang];
   const description = META.description[lang];
-  const image = { url: `/og-${lang}.jpg`, width: 1200, height: 630, alt: title };
+  const image = { url: `/og-${lang}-2.jpg`, width: 1200, height: 630, alt: title };
   return {
     metadataBase: new URL(SITE_URL),
     title,

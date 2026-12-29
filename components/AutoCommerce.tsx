@@ -7,7 +7,9 @@ import {
   BadgeCheck, BellRing, Check, HandCoins, ImageIcon, ShieldCheck, ShoppingBag, ShoppingCart, SlidersHorizontal, Target, Truck, UserSearch,
 } from "lucide-react";
 import { AUTO, wa, type Lang } from "@/lib/content";
+import { Emblem } from "./Art";
 import Chat from "./Chat";
+import Pick from "./Pick";
 
 const ICONS = {
   bag: ShoppingBag, user: UserSearch, photo: ImageIcon, check: BadgeCheck, truck: Truck, bell: BellRing,
@@ -22,22 +24,6 @@ const preload = () => AUTO.screens.forEach((s) => { new window.Image().src = sho
 /* the dashboard's own starting rules (Risk & deposits, "Balanced") */
 const needsDeposit = (carrier: string, store: string) =>
   carrier === "bad" ? store !== "great" : carrier !== "good" && store === "risky";
-
-function Pick({ name, label, options, value, onPick, lang }: {
-  name: string; label: string; options: typeof AUTO.demo.carriers; value: string; onPick: (id: string) => void; lang: Lang;
-}) {
-  return (
-    <fieldset className="pick">
-      <legend>{label}</legend>
-      {options.map((o) => (
-        <label key={o.id}>
-          <input type="radio" name={name} checked={value === o.id} onChange={() => onPick(o.id)} />
-          <span>{o.label[lang]}</span>
-        </label>
-      ))}
-    </fieldset>
-  );
-}
 
 export default function AutoCommerce({ lang }: { lang: Lang }) {
   const [at, setAt] = useState(0);
@@ -59,7 +45,8 @@ export default function AutoCommerce({ lang }: { lang: Lang }) {
     <section id="auto-commerce" className="auto section">
       <div className="wrap">
         <div className="auto-top">
-          <div>
+          <Emblem id="whatsapp" />
+          <div className="auto-text">
             <h2 className="h2">{AUTO.title[lang]}</h2>
             <p>{AUTO.intro[lang]}</p>
           </div>
@@ -71,8 +58,7 @@ export default function AutoCommerce({ lang }: { lang: Lang }) {
             <div className="window-bar">
               {AUTO.screens.map((s, i) => (
                 <button key={s.id} aria-pressed={i === at} onClick={() => setAt(i)}>
-                  {i === at && <motion.i layoutId="screen" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
-                  <span>{s.label[lang]}</span>
+                  {s.label[lang]}
                 </button>
               ))}
             </div>

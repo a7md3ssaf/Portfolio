@@ -45,8 +45,7 @@ export default function Stores({ lang }: { lang: Lang }) {
         <div className="rail" ref={rail} role="group" aria-label={STORES.title[lang]}>
           {items.map((s, i) => (
             <button key={s.id} aria-pressed={i === at} onClick={() => go(i)}>
-              {i === at && <motion.i layoutId="rail" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
-              <span>{s.name[lang]}</span>
+              {s.name[lang]}
             </button>
           ))}
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
 import { RESULTS, UI, type Case, type Lang } from "@/lib/content";
@@ -14,6 +14,16 @@ export default function Results({ lang }: { lang: Lang }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const study = cases[at];
+
+  // Phones scroll the tabs sideways: bring the chosen one to the middle without moving the page.
+  useEffect(() => {
+    const tab = tabs.current[at];
+    const box = tab?.parentElement;
+    if (!tab || !box) return;
+    const a = tab.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    box.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: "smooth" });
+  }, [at]);
 
   const move = (e: React.KeyboardEvent) => {
     const next = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -39,8 +49,7 @@ export default function Results({ lang }: { lang: Lang }) {
             tabIndex={i === at ? 0 : -1}
             onClick={() => setAt(i)}
           >
-            {i === at && <motion.i layoutId="case-tab" transition={{ type: "spring", stiffness: 380, damping: 34 }} />}
-            <span>{c.name[lang]}</span>
+            {c.name[lang]}
           </button>
         ))}
       </div>
