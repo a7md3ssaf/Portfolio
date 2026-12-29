@@ -100,7 +100,6 @@ export default function Results({ lang }: { lang: Lang }) {
         className="lightbox"
         aria-label={shot ? `${study.name[lang]}, ${shot.label[lang]}` : undefined}
         onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-        onClose={() => setShot(null)}
       >
         <button aria-label={UI.close[lang]} onClick={() => dialog.current?.close()}><X size={22} /></button>
         {shot && (

@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { RESULTS, type Case, type Lang } from "@/lib/content";
+import Fold from "./Fold";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -95,6 +96,7 @@ function Line({ points }: { points: { label: string; value: number }[] }) {
 }
 
 export default function CaseChart({ study, lang }: { study: Case; lang: Lang }) {
+  const [table, setTable] = useState(false);
   const c = study.chart;
   const rows =
     c.kind === "line" ? c.points.map((p) => ({ label: p.label[lang], value: p.value }))
@@ -106,16 +108,16 @@ export default function CaseChart({ study, lang }: { study: Case; lang: Lang }) 
       <h4>{study.chartTitle[lang]}</h4>
       {c.kind === "line" ? <Line points={rows} /> : <Bars rows={rows} unit={unit} />}
       <p className="note">{study.chartNote[lang]}</p>
-      <details className="data-table">
-        <summary>{RESULTS.table[lang]}</summary>
-        <table>
+      <div className="data-table">
+        <button aria-expanded={table} aria-controls="case-table" onClick={() => setTable(!table)}>{RESULTS.table[lang]}</button>
+        <Fold id="case-table" open={table}><table>
           <tbody>
             {rows.map((r) => (
               <tr key={r.label}><th scope="row"><bdi>{r.label}</bdi></th><td><bdi dir="ltr">{fmt(r.value)}{unit}</bdi></td></tr>
             ))}
           </tbody>
-        </table>
-      </details>
+        </table></Fold>
+      </div>
     </div>
   );
 }

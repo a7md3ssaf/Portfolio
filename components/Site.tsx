@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Plus } from "lucide-react";
 import {
   ABOUT, BRANDS, BRANDS_HEAD, CONTACT, FAQ, FUNNEL, RESULTS, SOCIALS, STATS, STORES, UI, WORK, type Lang,
 } from "@/lib/content";
@@ -7,6 +6,7 @@ import { Emblem } from "./Art";
 import AutoCommerce from "./AutoCommerce";
 import Contact from "./Contact";
 import Counter from "./Counter";
+import Faq from "./Faq";
 import Funnel from "./Funnel";
 import Header from "./Header";
 import Hero from "./Hero";
@@ -106,14 +106,7 @@ export default function Site({ lang }: { lang: Lang }) {
 
         <section className="wrap section faq">
           <h2 className="h2">{FAQ.title[lang]}</h2>
-          <div>
-            {FAQ.items.map((f, i) => (
-              <details key={i} name="faq">
-                <summary>{f.q[lang]}<Plus size={22} aria-hidden="true" /></summary>
-                <p>{f.a[lang]}</p>
-              </details>
-            ))}
-          </div>
+          <Faq lang={lang} />
         </section>
 
         <section id="contact" className="contact section">
